@@ -7,7 +7,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      NEXT_PUBLIC_API_URL: http://ec2-40-192-117-225.ap-south-2.compute.amazonaws.com:8000/api
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     command: ["npm", "start"]
 
   backend:
