@@ -30,17 +30,6 @@
   text-decoration: none;
 }
 
-.brandMark {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 13px;
-  background: #e5f3ed;
-  color: var(--teal);
-}
-
-.brandMark svg { width: 29px; height: 29px; }
 .returnLink { display: inline-flex; align-items: center; gap: 9px; color: #587772; font-size: 12px; font-weight: 620; text-decoration: none; }
 .returnLink:hover { color: var(--teal); }
 
@@ -118,7 +107,6 @@
 @media (max-width: 520px) {
   .header { width: calc(100% - 36px); height: 70px; }
   .brand { gap: 8px; font-size: 20px; }
-  .brandMark { width: 36px; height: 36px; border-radius: 11px; }
   .returnLink { gap: 5px; font-size: 10px; }
   .content { width: calc(100% - 28px); margin-top: 14px; border-radius: 13px; }
   .formPanel { padding: 43px 23px; }

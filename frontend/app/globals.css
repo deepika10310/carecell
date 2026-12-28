@@ -18,6 +18,16 @@ button, a { font: inherit; }
 a { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid #8eb67d; outline-offset: 4px; }
 
+.carecellLogo { display: inline-flex; align-items: center; gap: 9px; color: inherit; font-size: inherit; font-weight: 760; line-height: 1; text-decoration: none; white-space: nowrap; }
+.carecellLogoMark { display: block; width: auto; height: 42px; flex: 0 0 auto; object-fit: contain; }
+.carecellLogoType { display: grid; gap: 3px; }
+.carecellLogoName { color: #38286b; font-size: 1em; letter-spacing: -.9px; }
+.carecellLogoCell { color: #0b9ea0; }
+.carecellLogoDescriptor { color: #231f20; font-size: .34em; font-weight: 760; letter-spacing: 1.55px; }
+.carecellLogo--small { gap: 7px; }
+.carecellLogo--small .carecellLogoMark { height: 29px; }
+.carecellLogo--mark .carecellLogoMark { height: 48px; }
+
 .page-shell { display: flex; width: min(100% - 96px, 1240px); min-height: 100vh; flex-direction: column; margin: 0 auto; }
 .topbar { display: flex; height: 82px; flex: 0 0 auto; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.8px; text-decoration: none; }

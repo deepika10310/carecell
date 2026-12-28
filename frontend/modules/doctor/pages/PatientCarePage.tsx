@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CarecellLogo } from "@/components/CarecellLogo";
 import { getCurrentUser, logout } from "@/modules/auth/api/auth";
 import type { AuthUser } from "@/modules/auth/types/auth";
 import { getRoleHome } from "@/modules/auth/utils/roleRoutes";
@@ -156,7 +157,7 @@ export function PatientCarePage() {
   if (isLoading || !doctor) {
     return (
       <main className={styles.loadingPage} aria-live="polite" aria-busy="true">
-        <span aria-hidden="true">✳</span>
+        <CarecellLogo size="mark" />
         <p>Loading your patient care workspace…</p>
       </main>
     );
@@ -199,7 +200,7 @@ export function PatientCarePage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className={styles.brand} href="/doctor"><span aria-hidden="true">✳</span> carecell</Link>
+        <Link className={styles.brand} href="/doctor" aria-label="Carecell Diagnostics doctor workspace"><CarecellLogo /></Link>
         <div className={styles.headerActions}>
           <span>Welcome, {doctor.full_name}</span>
           <button type="button" onClick={handleLogout} disabled={isSigningOut}>{isSigningOut ? "Signing out…" : "Sign out"}</button>

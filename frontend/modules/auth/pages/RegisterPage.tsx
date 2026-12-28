@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { CarecellLogo } from "@/components/CarecellLogo";
 import { register } from "@/modules/auth/api/auth";
 import { getRoleHome } from "@/modules/auth/utils/roleRoutes";
 import styles from "./LoginPage.module.css";
@@ -36,13 +37,7 @@ export function RegisterPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Carecell home">
-          <span className={styles.brandMark} aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M20 5.5 32.5 10v9.2c0 8.1-5.3 13.1-12.5 16.1-7.2-3-12.5-8-12.5-16.1V10L20 5.5Z" stroke="currentColor" strokeWidth="2.2" />
-              <path d="M20 13v14M13 20h14" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span>carecell</span>
+          <CarecellLogo />
         </Link>
         <Link className={styles.returnLink} href="/">Back to Carecell <span aria-hidden="true">↗</span></Link>
       </header>
@@ -92,8 +87,8 @@ export function RegisterPage() {
         </aside>
       </div>
       <footer className={styles.footer}>
-        <span>© {new Date().getFullYear()} Carecell</span>
-        <span>CARE THAT CONNECTS. PEOPLE AT THE CENTER.</span>
+        <span>© {new Date().getFullYear()} Carecell Diagnostics</span>
+        <span>CARE IN EVERY RESULT</span>
       </footer>
     </main>
   );
