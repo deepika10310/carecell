@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import { CarecellLogo } from "@/components/CarecellLogo";
 import { getCurrentUser, logout } from "@/modules/auth/api/auth";
 import type { AuthUser } from "@/modules/auth/types/auth";
 import { getRoleHome } from "@/modules/auth/utils/roleRoutes";
@@ -181,7 +182,7 @@ export function PatientTestSection() {
   if (isLoading || !user) {
     return (
       <main className={styles.loadingPage} aria-live="polite" aria-busy="true">
-        <span aria-hidden="true">✳</span>
+        <CarecellLogo size="mark" />
         <p>Preparing your secure health journey…</p>
       </main>
     );
@@ -192,7 +193,7 @@ export function PatientTestSection() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className={styles.brand} href="/patient" aria-label="Return to patient dashboard"><span aria-hidden="true">✳</span> carecell</Link>
+        <Link className={styles.brand} href="/patient" aria-label="Return to patient dashboard"><CarecellLogo /></Link>
         <div className={styles.headerActions}>
           <span>Welcome, {user.full_name}</span>
           <button type="button" onClick={handleLogout} disabled={isSigningOut}>{isSigningOut ? "Signing out…" : "Sign out"}</button>

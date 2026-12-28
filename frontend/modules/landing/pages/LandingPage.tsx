@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CarecellLogo } from "@/components/CarecellLogo";
 import styles from "./LandingPage.module.css";
 
 export function LandingPage() {
@@ -7,13 +8,7 @@ export function LandingPage() {
       <header className={styles.header}>
         <nav className={styles.nav} aria-label="Main navigation">
           <a className={styles.brand} href="#home" aria-label="Carecell home">
-            <span className={styles.brandMark} aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none">
-                <path d="M20 5.5 32.5 10v9.2c0 8.1-5.3 13.1-12.5 16.1-7.2-3-12.5-8-12.5-16.1V10L20 5.5Z" stroke="currentColor" strokeWidth="2.2" />
-                <path d="M20 13v14M13 20h14" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
-              </svg>
-            </span>
-            <span>carecell</span>
+            <CarecellLogo />
           </a>
           <div className={styles.navLinks}>
             <a href="#care">Our approach</a>
@@ -116,8 +111,8 @@ export function LandingPage() {
       </section>
 
       <footer className={styles.footer}>
-        <a className={styles.footerBrand} href="#home"><span className={styles.footerMark} aria-hidden="true">✳</span> carecell</a>
-        <span>CARE THAT CONNECTS. PEOPLE AT THE CENTER.</span>
+        <a className={styles.footerBrand} href="#home" aria-label="Carecell Diagnostics home"><CarecellLogo size="small" /></a>
+        <span>CARE IN EVERY RESULT</span>
         <a href="#home">Back to top ↑</a>
       </footer>
     </main>

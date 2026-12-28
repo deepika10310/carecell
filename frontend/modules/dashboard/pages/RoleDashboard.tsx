@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CarecellLogo } from "@/components/CarecellLogo";
 import { getCurrentUser, logout } from "@/modules/auth/api/auth";
 import type { AuthUser, UserRole } from "@/modules/auth/types/auth";
 import { getRoleHome } from "@/modules/auth/utils/roleRoutes";
@@ -114,7 +115,7 @@ export function RoleDashboard({ role }: RoleDashboardProps) {
   if (isLoading || !user) {
     return (
       <main className={styles.loadingPage} aria-live="polite" aria-busy="true">
-        <span className={styles.brandMark} aria-hidden="true">✳</span>
+        <CarecellLogo size="mark" />
         <p>Preparing your secure Carecell workspace…</p>
       </main>
     );
@@ -124,8 +125,7 @@ export function RoleDashboard({ role }: RoleDashboardProps) {
     <main className={styles.page}>
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Carecell home">
-          <span className={styles.brandMark} aria-hidden="true">✳</span>
-          <span>carecell</span>
+          <CarecellLogo />
         </Link>
         <div className={styles.headerActions}>
           <span className={styles.rolePill}>{role}</span>
@@ -195,8 +195,8 @@ export function RoleDashboard({ role }: RoleDashboardProps) {
       </section>
 
       <footer className={styles.footer}>
-        <Link className={styles.footerBrand} href="/"><span aria-hidden="true">✳</span> carecell</Link>
-        <span>CARE THAT CONNECTS. PEOPLE AT THE CENTER.</span>
+        <Link className={styles.footerBrand} href="/" aria-label="Carecell Diagnostics home"><CarecellLogo size="small" /></Link>
+        <span>CARE IN EVERY RESULT</span>
         <span>Signed in as {role}</span>
       </footer>
       {(role === "Patient" || role === "Doctor") && <HealthChat role={role} />}
