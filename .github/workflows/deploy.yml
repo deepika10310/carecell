@@ -13,14 +13,7 @@ jobs:
       AWS_REGION: ap-south-2
 
     steps:
-
-      - name: Test SSH Connectivity
-        env:
-          SSH_HOST: ${{ secrets.EC2_HOST }}
-        run: |
-          echo "Testing SSH connectivity..."
-          nc -vz -w 10 "$SSH_HOST" 22
-
+      
       - name: Checkout Code
         uses: actions/checkout@v4
 
