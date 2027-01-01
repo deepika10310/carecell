@@ -20,6 +20,16 @@ def initialize_database() -> None:
                     "ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'Patient'"
                 )
             )
+    if "doctor_id" not in columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE users ADD COLUMN doctor_id VARCHAR(64) NULL"))
+    unique_user_columns = {
+        tuple(constraint.get("column_names") or [])
+        for constraint in inspect(engine).get_unique_constraints(User.__tablename__)
+    }
+    if ("doctor_id",) not in unique_user_columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE users ADD CONSTRAINT uq_users_doctor_id UNIQUE (doctor_id)"))
     if inspect(engine).has_table(TestSubmission.__tablename__):
         columns = {column["name"]: column for column in inspect(engine).get_columns(TestSubmission.__tablename__)}
         if "doctor_id" not in columns:

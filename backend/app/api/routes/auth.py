@@ -7,7 +7,7 @@ from app.core.config import COOKIE_SECURE
 from app.db.session import get_db_session
 from app.models.user import User
 from app.models.roles import UserRole
-from app.schemas.auth import LoginRequest, RegisterRequest, UpdateRoleRequest, UserResponse
+from app.schemas.auth import DoctorRegisterRequest, LoginRequest, RegisterRequest, UpdateRoleRequest, UserResponse
 from app.services.auth import DUMMY_PASSWORD_HASH, SESSION_DURATION, create_session_token, hash_password, read_session_token
 from app.services.auth import verify_password as verify_password_hash
 from app.services.database import authenticate_user, count_admin_users, set_user_role
@@ -75,6 +75,41 @@ def register(
     db.refresh(user)
     set_session_cookie(response, user.id)
     return user
+
+
+@router.post("/doctors", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+def register_doctor(
+    payload: DoctorRegisterRequest,
+    _: User = Depends(require_admin),
+    db: Session = Depends(get_db_session),
+) -> User:
+    email = str(payload.email).strip().lower()
+    full_name = payload.full_name.strip()
+    doctor_id = payload.doctor_id.strip()
+    if not full_name:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Name is required.")
+    if not doctor_id:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Doctor ID is required.")
+
+    doctor = User(
+        email=email,
+        doctor_id=doctor_id,
+        full_name=full_name,
+        hashed_password=hash_password(payload.password),
+        role=UserRole.DOCTOR,
+    )
+    db.add(doctor)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with that email or Doctor ID already exists.",
+        ) from None
+
+    db.refresh(doctor)
+    return doctor
 
 
 @router.post("/login", response_model=UserResponse)
