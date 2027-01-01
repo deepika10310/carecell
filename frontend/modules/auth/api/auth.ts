@@ -1,8 +1,8 @@
-import type { AuthUser, Credentials, RegistrationDetails } from "@/modules/auth/types/auth";
+import type { AuthUser, Credentials, DoctorRegistrationDetails, RegistrationDetails } from "@/modules/auth/types/auth";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
 
-async function sendAuthRequest(path: string, payload?: Credentials | RegistrationDetails): Promise<AuthUser | null> {
+async function sendAuthRequest(path: string, payload?: Credentials | DoctorRegistrationDetails | RegistrationDetails): Promise<AuthUser | null> {
   const response = await fetch(`${apiUrl}/api/auth/${path}`, {
     method: "POST",
     credentials: "include",
@@ -31,6 +31,12 @@ export async function login(credentials: Credentials): Promise<AuthUser> {
 export async function register(details: RegistrationDetails): Promise<AuthUser> {
   const user = await sendAuthRequest("register", details);
   if (!user) throw new Error("The account creation response was incomplete.");
+  return user;
+}
+
+export async function registerDoctor(details: DoctorRegistrationDetails): Promise<AuthUser> {
+  const user = await sendAuthRequest("doctors", details);
+  if (!user) throw new Error("The doctor account creation response was incomplete.");
   return user;
 }
 

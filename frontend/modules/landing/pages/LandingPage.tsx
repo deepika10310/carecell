@@ -99,15 +99,30 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className={styles.about} id="about" aria-label="About Carecell">
+      <section className={styles.about} id="about" aria-labelledby="about-title">
         <span className={styles.aboutMark} aria-hidden="true">✳</span>
+        <h2 className={styles.aboutTitle} id="about-title">About Carecell Diagnostics</h2>
         <p>Good healthcare is more than a service. It’s a relationship built on <strong>trust, understanding, and showing up.</strong></p>
+        <address className={styles.contactDetails}>
+          <div>
+            <span className={styles.contactLabel}>Email</span>
+            <a href="mailto:Info@carecelldiagnostics.com">Info@carecelldiagnostics.com</a>
+          </div>
+          <div>
+            <span className={styles.contactLabel}>Phone</span>
+            <a href="tel:+917703907808">7703907808</a>
+          </div>
+          <div>
+            <span className={styles.contactLabel}>Address</span>
+            <span>319, 3rd Floor, Vipul Business Park, Sohna Road, Sector-48, Gurugram - 122004</span>
+          </div>
+        </address>
         <span className={styles.aboutCaption}>THAT’S THE CARECELL DIFFERENCE</span>
       </section>
 
       <section className={styles.contact} id="contact" aria-labelledby="contact-title">
         <div><span className={styles.sectionEyebrow}>LET’S TALK ABOUT YOUR CARE</span><h2 id="contact-title">A little more supported.<br /><span>A lot more you.</span></h2></div>
-        <a className={styles.contactButton} href="mailto:hello@carecell.com">Connect with Carecell <span aria-hidden="true">↗</span></a>
+        <a className={styles.contactButton} href="mailto:Info@carecelldiagnostics.com">Connect with Carecell <span aria-hidden="true">↗</span></a>
       </section>
 
       <footer className={styles.footer}>

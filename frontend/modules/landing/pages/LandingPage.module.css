@@ -166,8 +166,16 @@
 
 .about { display: grid; justify-items: center; padding: 84px 24px 80px; text-align: center; }
 .aboutMark { color: #df9c6f; font-size: 24px; }
+.aboutTitle { margin: 12px 0 0; color: var(--ink); font-size: clamp(29px, 3.5vw, 39px); font-weight: 620; letter-spacing: -1.5px; }
 .about p { max-width: 690px; margin: 16px 0 20px; color: #42635e; font-size: clamp(20px, 3vw, 29px); font-weight: 450; line-height: 1.5; letter-spacing: -.7px; }
 .about p strong { color: var(--ink); font-weight: 650; }
+.contactDetails { display: grid; width: min(100%, 1020px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 28px; text-align: left; font-style: normal; }
+.contactDetails > div { display: grid; align-content: start; gap: 8px; min-height: 76px; padding: 17px 19px; border: 1px solid #e4eee8; border-radius: 10px; background: #f8fbf8; }
+.contactLabel { color: #829890; font-size: 9px; font-weight: 760; letter-spacing: 1px; text-transform: uppercase; }
+.contactDetails a,
+.contactDetails > div > span:last-child { color: #315d54; font-size: 12px; font-weight: 620; line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+.contactDetails a:hover { color: var(--teal); text-decoration: underline; }
+.contactDetails a:focus-visible { outline: 3px solid #8ebfa7; outline-offset: 3px; }
 .aboutCaption { color: #8da29c; font-size: 8px; font-weight: 750; letter-spacing: 1.45px; }
 
 .contact { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 46px max(32px, calc((100% - 1200px) / 2)); background: #eaf4ee; }
@@ -225,6 +233,8 @@
   .serviceCard { min-height: 220px; padding: 22px; }
   .about { padding: 65px 24px; }
   .about p { font-size: 22px; }
+  .contactDetails { grid-template-columns: 1fr; gap: 9px; margin: 18px 0 23px; }
+  .contactDetails > div { min-height: auto; padding: 15px 16px; }
   .contact { align-items: flex-start; flex-direction: column; padding: 36px 22px; }
   .contactButton { min-height: 44px; }
   .footer { width: calc(100% - 36px); min-height: 72px; gap: 10px; }

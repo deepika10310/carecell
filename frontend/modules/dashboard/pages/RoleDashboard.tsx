@@ -171,6 +171,13 @@ export function RoleDashboard({ role }: RoleDashboardProps) {
               <p>{content.primaryDescription}</p>
               <span className={styles.comingSoon}>Open patient care →</span>
             </Link>
+          ) : role === "Admin" ? (
+            <Link className={`${styles.actionCard} ${styles.actionCardLink}`} href="/admin/users">
+              <span className={`${styles.actionIcon} ${styles.mint}`} aria-hidden="true">♙</span>
+              <h3>{content.primaryLabel}</h3>
+              <p>Register doctors and manage account access for the Carecell team.</p>
+              <span className={styles.comingSoon}>Open user access →</span>
+            </Link>
           ) : (
             <article className={styles.actionCard}>
             <span className={`${styles.actionIcon} ${styles.mint}`} aria-hidden="true">↗</span>
